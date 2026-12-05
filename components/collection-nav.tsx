@@ -11,7 +11,7 @@ export function CollectionNav({ activeSlug }: { activeSlug?: string }) {
     }`
 
   return (
-    <nav aria-label="Design categories" className="flex flex-wrap justify-center gap-3">
+    <nav aria-label="Design categories" className="design-category-nav scrollbar-hide flex flex-wrap justify-center gap-3">
       <Link href="/designs" className={pill(false)}>
         All designs
       </Link>
