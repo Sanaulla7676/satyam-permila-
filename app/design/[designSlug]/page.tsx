@@ -13,13 +13,13 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
-import { designs, designsInCategory, getCategoryOf, getDesign } from "@/lib/catalog"
+import { allDesigns, designsInCategory, getCategoryOf, getDesign } from "@/lib/catalog"
 import { BUSINESS_NAME, buildWhatsAppUrl } from "@/lib/whatsapp"
 
 type Props = { params: Promise<{ designSlug: string }> }
 
 export function generateStaticParams() {
-  return designs.map((d) => ({ designSlug: d.slug }))
+  return allDesigns.map((d) => ({ designSlug: d.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -65,7 +65,7 @@ export default async function DesignPage({ params }: Props) {
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
-                  <Link href={`/designs/${category.slug}`}>{category.title}</Link>
+                  <Link href={category.id.startsWith("package-") ? `/packages/${category.slug}` : `/designs/${category.slug}`}>{category.title}</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
             </>

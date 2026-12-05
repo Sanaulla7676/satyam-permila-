@@ -23,7 +23,7 @@ export function SelectionLink() {
         type="button"
         data-cart-target
         onClick={() => setCartOpen(true)}
-        aria-label={`My Mehendi Selection, ${hydrated ? count : 0} selected`}
+        aria-label={`Your Mehendi Cart, ${hydrated ? count : 0} items`}
         className="relative inline-flex min-h-11 min-w-11 items-center justify-center p-2 text-foreground transition-colors hover:text-primary"
       >
         <ShoppingBag className="w-5 h-5" />
@@ -40,7 +40,7 @@ export function SelectionLink() {
       <Sheet open={cartOpen} onOpenChange={setCartOpen}>
         <SheetContent side="right" className="flex w-full flex-col gap-0 sm:max-w-md">
           <SheetHeader className="border-b border-border/50">
-            <SheetTitle className="font-serif text-2xl font-normal">My Mehendi Selection</SheetTitle>
+            <SheetTitle className="font-serif text-2xl font-normal">Your Mehendi Cart</SheetTitle>
             <SheetDescription>
               {selected.length} {selected.length === 1 ? "design" : "designs"} selected
             </SheetDescription>
@@ -48,7 +48,7 @@ export function SelectionLink() {
 
           <div className="flex-1 overflow-y-auto p-4">
             {selected.length === 0 ? (
-              <p className="py-16 text-center text-muted-foreground">Your selection is empty. Add designs you love.</p>
+              <p className="py-16 text-center text-muted-foreground">Your cart is empty. Add designs you love.</p>
             ) : (
               <ul className="space-y-3">
                 {selected.map((d) => (

@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowUpRight, BadgeCheck } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { formatPackagePrice, getPricePackage, packageWhatsAppUrl, pricePackages } from "@/lib/pricing"
+import { designsInPackage } from "@/lib/catalog"
+import { DesignCard } from "@/components/design-card"
 
 type PackagePageProps = {
   params: Promise<{ packageSlug: string }>
@@ -33,6 +35,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
   if (!item) notFound()
 
   const otherPackages = pricePackages.filter((candidate) => candidate.slug !== item.slug)
+  const packageDesigns = designsInPackage(item.id)
 
   return (
     <main className="min-h-screen bg-background">
@@ -110,24 +113,9 @@ export default async function PackagePage({ params }: PackagePageProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-            {item.images.map((src, index) => (
-              <figure key={src} className="group overflow-hidden rounded-[1.15rem] border border-border/60 bg-card">
-                <div className="relative aspect-[4/5] overflow-hidden bg-muted">
-                  <Image
-                    src={src}
-                    alt={`${item.title} mehendi design sample ${index + 1}`}
-                    fill
-                    sizes="(max-width: 639px) 48vw, (max-width: 1023px) 31vw, 20vw"
-                    loading="lazy"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <figcaption className="flex items-center justify-between gap-2 px-3 py-3 text-[10px] text-muted-foreground sm:px-4 sm:text-xs">
-                  <span>Design {String(index + 1).padStart(2, "0")}</span>
-                  <span className="font-semibold text-foreground">{formatPackagePrice(item.price)}</span>
-                </figcaption>
-              </figure>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+            {packageDesigns.map((design) => (
+              <DesignCard key={design.id} design={design} />
             ))}
           </div>
         </section>

@@ -1,11 +1,11 @@
 "use client"
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react"
-import { designs, getDesignById } from "@/lib/catalog"
+import { allDesigns, getDesignById } from "@/lib/catalog"
 
 // Only unique design IDs are stored; never personal details.
 const STORAGE_KEY = "mehndi:selectedDesigns:v1"
-const validIds = new Set(designs.map((d) => d.id))
+const validIds = new Set(allDesigns.map((d) => d.id))
 
 type SelectionContextValue = {
   ids: string[]
@@ -62,7 +62,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
       const wasSelected = ids.includes(id)
       const title = getDesignById(id)?.title ?? id
       setIds(wasSelected ? ids.filter((x) => x !== id) : [...ids, id])
-      setStatus(wasSelected ? `${title} removed from My Mehendi Selection` : `${title} added to My Mehendi Selection`)
+      setStatus(wasSelected ? `${title} removed from your cart` : `${title} added to your cart`)
       return !wasSelected
     },
     [ids],
@@ -72,14 +72,14 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
     (id: string) => {
       const title = getDesignById(id)?.title ?? id
       setIds((prev) => prev.filter((x) => x !== id))
-      setStatus(`${title} removed from My Mehendi Selection`)
+      setStatus(`${title} removed from your cart`)
     },
     [],
   )
 
   const clear = useCallback(() => {
     setIds([])
-    setStatus("My Mehendi Selection cleared")
+    setStatus("Your mehendi cart was cleared")
   }, [])
 
   const value = useMemo(

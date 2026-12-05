@@ -19,7 +19,6 @@ export function AddToSelectionButton({ designId, className }: { designId: string
       toggle(designId)
       return
     }
-    // Prefer the photo on this button's own card, else the page's main photo for this design.
     const photo =
       ref.current?.closest("[data-fly-card]")?.querySelector("img") ??
       document.querySelector(`[data-fly-source="${designId}"]`)
@@ -45,8 +44,8 @@ export function AddToSelectionButton({ designId, className }: { designId: string
         className,
       )}
     >
-      {selected ? <Check className="mr-1.5 w-4 h-4" /> : <Plus className="mr-1.5 w-4 h-4" />}
-      {selected ? "Added" : flying ? "Adding…" : "Add to Selection"}
+      {selected ? <Check className="mr-1.5 h-4 w-4" /> : <Plus className="mr-1.5 h-4 w-4" />}
+      {selected ? "Added to Cart" : flying ? "Adding…" : "Add to Cart"}
     </Button>
   )
 }

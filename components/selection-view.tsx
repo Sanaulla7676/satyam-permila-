@@ -39,8 +39,8 @@ export function SelectionView() {
   if (selected.length === 0) {
     return (
       <div className="text-center py-16">
-        <p className="font-serif text-2xl text-foreground mb-3 font-light">Your selection is empty</p>
-        <p className="text-muted-foreground mb-8">Browse our designs and add the ones you love.</p>
+        <p className="font-serif text-2xl text-foreground mb-3 font-light">Your cart is empty</p>
+        <p className="text-muted-foreground mb-8">Browse our designs and add your favourites to the cart.</p>
         <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-8 py-6 text-base">
           <Link href="/designs">Browse Designs</Link>
         </Button>
