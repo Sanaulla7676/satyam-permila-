@@ -30,13 +30,13 @@ export function MehendiDesignsCarousel() {
           items={showcaseDesigns}
           preset="liquid"
           intro="rise"
-          cardHeight={0.6}
-          gap={14}
-          radius={14}
+          cardHeight={0.56}
+          gap={18}
+          radius={18}
           fit="portrait"
           focusOnClick={true}
           autoplay={true}
-          interval={2.8}
+          interval={3.6}
           captions={true}
           captureWheel={false}
           className="text-primary-foreground"

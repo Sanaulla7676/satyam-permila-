@@ -937,12 +937,12 @@ const FlexCarousel = ({
         introState.done &&
         focus.target === 0 &&
         focus.t < 0.01 &&
-
+        !(pointer.over && window.innerWidth >= 768) &&
         !pointer.down &&
         !hasFocus &&
         mode === 'spring' &&
         Math.abs(goal - pos) < 1 &&
-        now - interactedAt > 1400 &&
+        now - interactedAt > (window.innerWidth < 768 ? 1200 : 3000) &&
         now - autoplayAt > s.interval * 1000
       ) {
         autoplayAt = now;
