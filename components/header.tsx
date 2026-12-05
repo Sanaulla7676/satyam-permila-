@@ -10,6 +10,7 @@ import { Magnetic } from "@/components/reactbits-effects"
 
 const navigation = [
   { label: "Pricing", href: "/#pricing", target: "pricing" },
+  { label: "Occasions", href: "/#occasions", target: "occasions" },
   { label: "Designs", href: "/#produits", target: "produits" },
   { label: "Classes", href: "/#classes", target: "classes" },
   { label: "Reviews", href: "/#temoignages", target: "temoignages" },
@@ -90,6 +91,7 @@ export function Header() {
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle menu"
               aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -97,7 +99,7 @@ export function Header() {
         </div>
 
         {isOpen && (
-          <div className="border-t border-border/50 px-6 py-6 lg:hidden">
+          <div id="mobile-navigation" className="border-t border-border/50 px-6 py-6 lg:hidden">
             <div className="flex flex-col gap-2">
               {navigation.map((item) => (
                 <Link

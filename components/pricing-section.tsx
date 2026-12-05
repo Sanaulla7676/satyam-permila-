@@ -1,92 +1,132 @@
-import { ArrowRight, BadgeCheck } from "lucide-react"
-import { CountUp, Magnetic, ScrollReveal, SilkBackdrop } from "@/components/reactbits-effects"
+"use client"
 
-const whatsappUrl =
-  "https://wa.me/919986889733?text=Hello%20Satyam%20Mehndi%20Arts%2C%20I%20would%20like%20a%20price%20quote."
+import Image from "next/image"
+import Link from "next/link"
+import { ArrowUpRight, BadgeCheck, ChevronDown } from "lucide-react"
+import { formatPackagePrice, packageWhatsAppUrl, pricePackages } from "@/lib/pricing"
 
 export function PricingSection() {
   return (
-    <section id="pricing" className="bg-muted/30 py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <ScrollReveal>
-          <div className="mb-14 max-w-3xl">
-            <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-secondary">
-              Thoughtful pricing
+    <section id="pricing" className="bg-muted/30 py-20 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 grid gap-5 lg:mb-14 lg:grid-cols-[1fr_0.72fr] lg:items-end">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-secondary sm:text-sm">
+              Clear packages · Real design examples
             </p>
-            <h2 className="mb-6 font-serif text-4xl font-light leading-tight text-foreground text-balance md:text-6xl">
-              Beautiful mehendi, <span className="text-secondary">made personal.</span>
+            <h2 className="max-w-3xl font-serif text-4xl font-light leading-[1.05] tracking-tight text-foreground text-balance sm:text-5xl lg:text-6xl">
+              Find the finish that feels <span className="text-secondary">right for you.</span>
             </h2>
-            <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Start with a clear price point, then choose the design and coverage that feel right for your occasion.
-            </p>
           </div>
-        </ScrollReveal>
-
-        <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <ScrollReveal className="h-full">
-            <div className="h-full rounded-3xl border border-border/60 bg-card p-8 shadow-lg shadow-primary/5 lg:p-10">
-              <p className="text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                Mehendi services from
-              </p>
-              <div className="mt-3 flex items-start gap-2">
-                <span className="pt-2 font-serif text-3xl text-secondary">â‚¹</span>
-                <span className="font-serif text-7xl font-medium leading-none tracking-tight text-foreground md:text-8xl">
-                  <CountUp value={499} />
-                </span>
-              </div>
-              <p className="mt-4 max-w-sm leading-relaxed text-muted-foreground">
-                A starting point for your mehendi enquiry. Your final quote is tailored to the design, coverage, event and location.
-              </p>
-              <div className="my-8 h-px bg-border" />
-              <div className="mb-7 flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
-                <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-secondary" />
-                <span>Share your occasion and preferred design to receive a personalised quote before confirming.</span>
-              </div>
-              <Magnetic>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-                >
-                  Get a price quote
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </a>
-              </Magnetic>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.12} className="h-full">
-            <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-primary p-8 text-primary-foreground shadow-lg shadow-primary/10 lg:p-10">
-              <SilkBackdrop />
-              <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full border border-primary-foreground/10" />
-              <div className="pointer-events-none absolute -right-2 -top-2 h-36 w-36 rounded-full border border-primary-foreground/10" />
-              <div className="relative z-10">
-                <p className="mb-2 text-sm font-medium uppercase tracking-[0.2em] text-primary-foreground/65">
-                  Experience in every detail
-                </p>
-                <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
-                  <span className="font-serif text-8xl font-medium leading-[0.9] tracking-tight">
-                    <CountUp value={20} />
-                  </span>
-                  <span className="pb-2 font-serif text-3xl font-light">years</span>
-                </div>
-                <h3 className="mt-7 max-w-lg font-serif text-3xl font-medium leading-tight md:text-4xl">
-                  Serving celebrations with mehendi artistry for two decades.
-                </h3>
-                <p className="mt-5 max-w-xl leading-relaxed text-primary-foreground/75">
-                  A long-standing love for the craft, from elegant minimal patterns to detailed bridal designs.
-                </p>
-              </div>
-              <div className="relative z-10 mt-10 border-t border-primary-foreground/20 pt-6 text-sm text-primary-foreground/65">
-                Satyam Mehndi Arts Â· Rajajinagar, Bengaluru
-              </div>
-            </div>
-          </ScrollReveal>
+          <p className="max-w-xl text-sm leading-7 text-muted-foreground sm:text-base lg:justify-self-end">
+            Choose a price point to see its complete design collection. Every package page includes all the matching samples.
+          </p>
         </div>
-        <p className="mt-6 text-center text-xs leading-relaxed text-muted-foreground">
-          Prices are indicative starting prices. The final amount is confirmed after discussing your design and event details.
-        </p>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:gap-5">
+          {pricePackages.map((tier, index) => (
+            <article
+              key={tier.id}
+              className={`group flex min-w-0 flex-col overflow-hidden rounded-[1.6rem] border bg-card shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 ${tier.featured ? "border-secondary/60 ring-1 ring-secondary/20" : "border-border/70"}`}
+            >
+              <Link
+                href={`/packages/${tier.slug}`}
+                aria-label={`View all ${tier.title} designs for ${formatPackagePrice(tier.price)}`}
+                className="relative block aspect-[4/3] overflow-hidden bg-muted"
+              >
+                <Image
+                  src={tier.cover}
+                  alt={`${tier.title} mehendi design example`}
+                  fill
+                  priority={index < 2}
+                  sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <span className="absolute left-3 top-3 rounded-full border border-white/30 bg-black/45 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
+                  {tier.eyebrow}
+                </span>
+                {tier.featured && (
+                  <span className="absolute bottom-3 left-3 rounded-full bg-primary px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-primary-foreground">
+                    Bridal favourite
+                  </span>
+                )}
+              </Link>
+
+              <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+                <div className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-secondary">
+                  <BadgeCheck className="h-3.5 w-3.5 shrink-0" />
+                  {tier.note}
+                </div>
+                <Link href={`/packages/${tier.slug}`} className="w-fit">
+                  <h3 className="font-serif text-xl font-medium leading-tight text-foreground transition-colors hover:text-secondary sm:text-2xl">
+                    {tier.title}
+                  </h3>
+                </Link>
+                <p className="mt-2 min-h-[3.5rem] text-xs leading-6 text-muted-foreground sm:text-sm">
+                  {tier.description}
+                </p>
+
+                <div className="mt-auto pt-5">
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-serif text-4xl font-medium leading-none tracking-tight text-foreground">
+                      {formatPackagePrice(tier.price)}
+                    </span>
+                    <span className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">package</span>
+                  </div>
+                  <Link
+                    href={`/packages/${tier.slug}`}
+                    className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                  >
+                    View all {tier.images.length} designs
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <a
+                    href={packageWhatsAppUrl(tier)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                  >
+                    Enquire on WhatsApp
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              <details className="border-t border-border/70">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground [&::-webkit-details-marker]:hidden sm:px-5 sm:text-xs">
+                  <span>Quick preview · {tier.images.length} samples</span>
+                  <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-300 group-open:rotate-180" />
+                </summary>
+                <div className="grid grid-cols-2 gap-2 border-t border-border/60 bg-muted/30 p-3 sm:grid-cols-3 sm:p-4">
+                  {tier.images.map((src, imageIndex) => (
+                    <Link
+                      href={`/packages/${tier.slug}`}
+                      key={src}
+                      aria-label={`Open ${tier.title} design collection, sample ${imageIndex + 1}`}
+                      className="relative aspect-[4/5] overflow-hidden rounded-xl bg-muted"
+                    >
+                      <Image
+                        src={src}
+                        alt={`${tier.title} sample design ${imageIndex + 1}`}
+                        fill
+                        sizes="(max-width: 639px) 40vw, 18vw"
+                        loading="lazy"
+                        className="object-cover transition-transform duration-500 hover:scale-105"
+                      />
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-8 flex flex-col gap-3 border-y border-border/70 py-5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+          <p className="font-serif text-xl text-foreground sm:text-2xl">20 years of mehendi artistry.</p>
+          <p className="text-xs leading-5 text-muted-foreground sm:max-w-lg sm:text-right">
+            Package prices are displayed as supplied. Confirm exact coverage, date, travel and customisation with the artist before booking.
+          </p>
+        </div>
       </div>
     </section>
   )

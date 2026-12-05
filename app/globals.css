@@ -614,3 +614,72 @@ html {
     gap: 1.75rem;
   }
 }
+
+
+/* Price collections and occasion cards: desktop grids, mobile-first touch rails. */
+details[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.occasion-rail {
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-inline: 1rem;
+  touch-action: pan-x pan-y;
+}
+
+.occasion-rail article {
+  contain: paint;
+}
+
+@media (max-width: 767px) {
+  #occasions {
+    padding-top: 4.25rem;
+    padding-bottom: 4.25rem;
+    scroll-margin-top: 5.75rem;
+  }
+
+  #pricing {
+    padding-top: 4.25rem;
+    padding-bottom: 4.25rem;
+    scroll-margin-top: 5.75rem;
+  }
+
+  #pricing > div,
+  #occasions > div {
+    padding-left: 1.125rem;
+    padding-right: 1.125rem;
+  }
+
+  .occasion-rail {
+    margin-left: -1.125rem;
+    margin-right: -1.125rem;
+    padding-left: 1.125rem;
+    padding-right: 1.125rem;
+    padding-bottom: 1rem;
+    scroll-snap-type: x mandatory;
+  }
+
+  .occasion-rail > article {
+    flex: 0 0 min(82vw, 22rem);
+  }
+
+  #pricing details summary {
+    min-height: 2.9rem;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 360px) {
+  #pricing article > div:first-child {
+    grid-template-columns: 36% 64%;
+  }
+
+  #pricing article > div:first-child > div:last-child {
+    padding: 0.7rem;
+  }
+
+  #pricing article h3 {
+    font-size: 1rem;
+  }
+}

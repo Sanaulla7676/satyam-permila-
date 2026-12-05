@@ -1,6 +1,8 @@
 import type { Faq } from "@/lib/collections"
 import { SITE_ADDRESS_LINE, SITE_PHONE_DISPLAY } from "@/lib/site"
 
+const rupee = "\u20B9"
+
 export const homeFaqs: Faq[] = [
   {
     q: "How do I book mehndi with Satyam Mehndi Arts?",
@@ -8,7 +10,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "How much does mehndi cost?",
-    a: "The price depends on the design, how much of the hands, arms or feet it covers and your event date, so we share a quote after you enquire. Each design on the site is marked Enquire for a quote.",
+    a: `The listed packages are ${rupee}299, ${rupee}499, ${rupee}3,100 and ${rupee}3,500. Open a package to browse its matching design samples. Confirm the included coverage, event date, travel and any customisation with the artist before booking.`,
   },
   {
     q: "Can I choose a design that is not in the gallery?",

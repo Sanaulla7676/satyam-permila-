@@ -1,6 +1,8 @@
 import { CalendarClock, MessageCircle, Palette, ScanSearch } from "lucide-react"
 import { Magnetic, ScrollReveal } from "@/components/reactbits-effects"
 
+const rupee = "\u20B9"
+
 const needs = [
   {
     icon: ScanSearch,
@@ -11,8 +13,8 @@ const needs = [
   {
     icon: Palette,
     title: "Unsure what your budget will cover?",
-    description: "Design detail and coverage can change the final quote. Guesswork does not help anyone.",
-    solution: "Start from ₹499 and get a quote based on your design and coverage.",
+    description: "Compare the four clearly listed packages and open each collection to see its matching design examples.",
+    solution: `Choose from four packages, starting at ${rupee}299.`,
   },
   {
     icon: CalendarClock,
