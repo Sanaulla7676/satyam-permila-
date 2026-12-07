@@ -4,8 +4,6 @@ import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 import { PageShell } from "@/components/page-shell"
 import { DesignCollectionGrid } from "@/components/design-collection-grid"
-
-
 import { occasions, getOccasion } from "@/lib/occasion-data"
 import { SITE_NAME } from "@/lib/site"
 
