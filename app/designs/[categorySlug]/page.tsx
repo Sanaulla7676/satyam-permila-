@@ -3,7 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { MessageCircle } from "lucide-react"
 import { PageShell } from "@/components/page-shell"
-import { DesignCard } from "@/components/design-card"
+import { DesignCollectionGrid } from "@/components/design-collection-grid"
 import { CollectionNav } from "@/components/collection-nav"
 import { CollectionTile } from "@/components/collection-tile"
 import { FaqList, faqJsonLd } from "@/components/faq-list"
@@ -131,13 +131,7 @@ export default async function CategoryPage({ params }: Props) {
             {collection.designs.length} {collection.title} designs
           </h2>
         </Reveal>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-          {collection.designs.map((design, index) => (
-            <Reveal key={design.id} delay={(index % 4) * 100}>
-              <DesignCard design={design} />
-            </Reveal>
-          ))}
-        </div>
+        <DesignCollectionGrid designs={collection.designs} />
       </section>
 
       {/* About this style */}
