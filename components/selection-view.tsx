@@ -109,16 +109,16 @@ export function SelectionView() {
       </div>
 
       <div className="lg:col-span-2 bg-card rounded-3xl border border-border/50 shadow-lg shadow-primary/5 p-6 lg:p-8 space-y-5 lg:sticky lg:top-32">
-        <h2 className="font-serif text-2xl text-foreground font-normal">Ready to enquire?</h2>
+        <h2 className="font-serif text-2xl text-foreground font-normal">Ready to book?</h2>
         <p className="text-muted-foreground">
-          Press Checkout, fill in your event details in the popup, and we will continue on WhatsApp.
+          Your designs are saved. Add your event details and send the booking enquiry on WhatsApp.
         </p>
         <Button
           type="button"
           onClick={() => setCheckoutOpen(true)}
           className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-full py-6 text-base"
         >
-          Checkout
+          Continue to booking
         </Button>
       </div>
 
