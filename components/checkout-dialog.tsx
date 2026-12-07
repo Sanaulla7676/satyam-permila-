@@ -97,7 +97,7 @@ export function CheckoutDialog({ open, onOpenChange }: { open: boolean; onOpenCh
             <div className="mb-2 flex items-center justify-between gap-3">
               <p className="text-xs font-semibold text-foreground">Your selected designs</p>
               <p className="text-[11px] text-muted-foreground">
-                {selected.length} {selected.length === 1 ? "saved" : "saved"}
+                {selected.length} {selected.length === 1 ? "design saved" : "designs saved"}
               </p>
             </div>
             <div className="flex gap-2 overflow-x-auto pb-1">
