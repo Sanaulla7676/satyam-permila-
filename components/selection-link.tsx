@@ -24,7 +24,7 @@ export function SelectionLink() {
         data-cart-target-desktop
         onClick={() => setCartOpen(true)}
         aria-label={`Your Mehendi Cart, ${hydrated ? count : 0} items`}
-        className="relative inline-flex min-h-11 min-w-11 items-center justify-center p-2 text-foreground transition-colors hover:text-primary"
+        className="relative hidden min-h-11 min-w-11 items-center justify-center p-2 text-foreground transition-colors hover:text-primary lg:inline-flex"
       >
         <ShoppingBag className="h-5 w-5" />
         {hydrated && count > 0 && (
@@ -39,22 +39,22 @@ export function SelectionLink() {
 
       {!cartOpen && !checkoutOpen && (
         <button
-        type="button"
-        data-cart-target-mobile
-        onClick={() => setCartOpen(true)}
-        aria-label={`Open your mehendi cart, ${hydrated ? count : 0} items`}
-        className="fixed bottom-5 right-5 z-[60] inline-flex h-14 w-14 items-center justify-center rounded-full border border-primary/15 bg-primary text-primary-foreground shadow-[0_12px_36px_rgba(0,0,0,0.2)] transition-transform duration-200 hover:scale-105 active:scale-95 lg:hidden"
-      >
-        <ShoppingBag className="h-6 w-6" />
-        {hydrated && count > 0 && (
-          <span
-            key={count}
-            className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-background bg-foreground px-1 text-[10px] font-semibold text-background animate-in zoom-in-50 duration-300 motion-reduce:animate-none"
-          >
-            {count}
-          </span>
-        )}
-        <span className="sr-only">Your cart</span>
+          type="button"
+          data-cart-target-mobile
+          onClick={() => setCartOpen(true)}
+          aria-label={`Open your mehendi cart, ${hydrated ? count : 0} items`}
+          className="fixed bottom-5 right-5 z-[60] inline-flex h-14 w-14 items-center justify-center rounded-full border border-primary/15 bg-primary text-primary-foreground shadow-[0_12px_36px_rgba(0,0,0,0.2)] transition-transform duration-200 hover:scale-105 active:scale-95 lg:hidden"
+        >
+          <ShoppingBag className="h-6 w-6" />
+          {hydrated && count > 0 && (
+            <span
+              key={count}
+              className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-background bg-foreground px-1 text-[10px] font-semibold text-background animate-in zoom-in-50 duration-300 motion-reduce:animate-none"
+            >
+              {count}
+            </span>
+          )}
+          <span className="sr-only">Your cart</span>
         </button>
       )}
 
