@@ -11,10 +11,10 @@ import { Magnetic } from "@/components/reactbits-effects"
 const navigation = [
   { label: "Pricing", href: "/#pricing", target: "pricing" },
   { label: "Occasions", href: "/#occasions", target: "occasions" },
-  { label: "Designs", href: "/#produits", target: "produits" },
-  { label: "Classes", href: "/#classes", target: "classes" },
-  { label: "Reviews", href: "/#temoignages", target: "temoignages" },
-  { label: "About", href: "/#mission", target: "mission" },
+  { label: "Designs", href: "/designs" },
+  { label: "Mehndi Guide", href: "/mehndi-guide" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
 ]
 
 const whatsappUrl =
@@ -26,7 +26,8 @@ export function Header() {
 
   useEffect(() => {
     const sections = navigation
-      .map((item) => document.getElementById(item.target))
+      .filter((item) => item.target)
+      .map((item) => document.getElementById(item.target!))
       .filter((section): section is HTMLElement => section !== null)
 
     if (!sections.length) return
@@ -61,7 +62,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setActiveHref(item.href)}
-                className="relative rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className="relative rounded-full px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 {activeHref === item.href && (
                   <motion.span
@@ -76,9 +77,7 @@ export function Header() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            <div className="flex items-center">
-              <SelectionLink />
-            </div>
+            <div className="flex items-center"><SelectionLink /></div>
             <div className="hidden md:block">
               <Magnetic>
                 <Button asChild className="rounded-full bg-primary px-6 text-primary-foreground hover:bg-primary/90">
