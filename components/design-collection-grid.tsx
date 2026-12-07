@@ -65,7 +65,7 @@ export function DesignCollectionGrid({ designs }: { designs: Design[] }) {
           />
         </div>
 
-        <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-0 sm:flex sm:shrink-0">
+        <div className={`mt-2 grid gap-2 sm:mt-0 sm:flex sm:shrink-0 ${coverages.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
           {coverages.length > 1 && (
             <label className="sr-only" htmlFor="design-coverage-filter">
               Filter by coverage
