@@ -32,8 +32,8 @@ export default function DesignsPage() {
         </div>
       </section>
       <RelatedPageLinks links={[
-        { label: "Browse occasion collections", href: "/#occasions" },
-        { label: "Compare mehndi packages", href: "/#pricing" },
+        { label: "Browse occasion collections", href: "/occasions" },
+        { label: "Compare mehndi packages", href: "/pricing" },
         { label: "Read the mehndi preparation guide", href: "/mehndi-guide" },
         { label: "Contact the artist", href: "/contact" },
       ]} />

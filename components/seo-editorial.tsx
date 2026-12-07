@@ -10,9 +10,9 @@ export function OnThisPage({ items }: { items: PageJump[] }) {
   return (
     <nav aria-label="On this page" className="mb-10 rounded-2xl border border-border/70 bg-card/80 p-4 sm:p-5">
       <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-secondary">On this page</p>
-      <div className="flex flex-wrap gap-2">
+      <div className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-1 scrollbar-hide sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
         {items.map((item) => (
-          <a key={item.id} href={`#${item.id}`} className="inline-flex min-h-9 items-center rounded-full border border-border/70 bg-background px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground">{item.label}</a>
+          <a key={item.id} href={`#${item.id}`} className="inline-flex min-h-10 shrink-0 snap-start items-center whitespace-nowrap rounded-full border border-border/70 bg-background px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">{item.label}</a>
         ))}
       </div>
     </nav>

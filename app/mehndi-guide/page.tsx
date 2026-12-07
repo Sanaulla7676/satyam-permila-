@@ -137,7 +137,7 @@ export default function MehndiGuidePage() {
       <RelatedPageLinks links={[
         { label: "Browse bridal and wedding mehndi", href: "/occasions/bridal-wedding" },
         { label: "Browse festival mehndi designs", href: "/occasions/festivals-pooja" },
-        { label: "View all mehndi packages", href: "/#pricing" },
+        { label: "View all mehndi packages", href: "/pricing" },
         { label: "Contact Satyam Mehndi Arts", href: "/contact" },
       ]} />
     </PageShell>

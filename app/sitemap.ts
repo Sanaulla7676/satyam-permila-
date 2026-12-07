@@ -9,6 +9,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date()
   const staticPaths = [
     { path: "/", priority: 1, changeFrequency: "weekly" as const },
+    { path: "/pricing", priority: 0.9, changeFrequency: "weekly" as const },
+    { path: "/occasions", priority: 0.9, changeFrequency: "weekly" as const },
+    { path: "/articles", priority: 0.8, changeFrequency: "weekly" as const },
     { path: "/mehndi-guide", priority: 0.85, changeFrequency: "monthly" as const },
     { path: "/faq", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/contact", priority: 0.8, changeFrequency: "yearly" as const },

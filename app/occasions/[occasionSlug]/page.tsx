@@ -80,7 +80,7 @@ export default async function OccasionPage({ params }: Props) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-          { "@type": "ListItem", position: 2, name: "Occasions", item: absoluteUrl("/#occasions") },
+          { "@type": "ListItem", position: 2, name: "Occasions", item: absoluteUrl("/occasions") },
           { "@type": "ListItem", position: 3, name: occasion.title, item: pageUrl },
         ],
       },
@@ -115,7 +115,7 @@ export default async function OccasionPage({ params }: Props) {
             </h2>
           </div>
           <Link
-            href="/#occasions"
+            href="/occasions"
             className="inline-flex min-h-10 w-fit items-center gap-2 text-sm font-medium text-secondary transition-colors hover:text-primary"
           >
             <ArrowLeft className="h-4 w-4" />

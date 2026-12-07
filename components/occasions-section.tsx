@@ -6,8 +6,21 @@ import { ArrowUpRight } from "lucide-react"
 import { motion, useReducedMotion } from "framer-motion"
 import { occasions } from "@/lib/occasion-data"
 
+const featuredOccasionSlugs = [
+  "bridal-wedding",
+  "engagement-sangeet",
+  "festivals-pooja",
+]
+
 export function OccasionsSection() {
   const prefersReducedMotion = useReducedMotion()
+
+  // The edited Canva section currently contains these three occasion blocks.
+  // Keep the full source data intact so the other occasion pages remain available.
+  const featuredOccasions = featuredOccasionSlugs.flatMap((slug) => {
+    const occasion = occasions.find((item) => item.slug === slug)
+    return occasion ? [occasion] : []
+  })
 
   const sectionReveal = prefersReducedMotion
     ? false
@@ -37,7 +50,7 @@ export function OccasionsSection() {
         </motion.div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-6">
-          {occasions.map((occasion, index) => (
+          {featuredOccasions.map((occasion, index) => (
             <motion.article
               key={occasion.slug}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 34, scale: 0.985 }}

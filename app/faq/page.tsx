@@ -93,8 +93,8 @@ export default function FaqPage() {
       </section>
 
       <RelatedPageLinks links={[
-        { label: "Browse all mehndi occasions", href: "/#occasions" },
-        { label: "Compare the four packages", href: "/#pricing" },
+        { label: "Browse all mehndi occasions", href: "/occasions" },
+        { label: "Compare the four packages", href: "/pricing" },
         { label: "See all design collections", href: "/designs" },
         { label: "Get in touch on the Contact page", href: "/contact" },
       ]} />

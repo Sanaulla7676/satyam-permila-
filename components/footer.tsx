@@ -7,14 +7,21 @@ import { pricePackages, formatPackagePrice } from "@/lib/pricing"
 import { SITE_ADDRESS_LINE, SITE_PHONE, SITE_PHONE_DISPLAY } from "@/lib/site"
 
 const footerLinks = {
-  occasions: occasions.map((occasion) => ({ label: occasion.title, href: `/occasions/${occasion.slug}` })),
-  packages: pricePackages.map((item) => ({ label: `${item.title} · ${formatPackagePrice(item.price)}`, href: `/packages/${item.slug}` })),
+  occasions: [
+    { label: "All occasions", href: "/occasions" },
+    ...occasions.map((occasion) => ({ label: occasion.title, href: `/occasions/${occasion.slug}` })),
+  ],
+  packages: [
+    { label: "All prices & packages", href: "/pricing" },
+    ...pricePackages.map((item) => ({ label: `${item.title} · ${formatPackagePrice(item.price)}`, href: `/packages/${item.slug}` })),
+  ],
   designs: [
     ...areaCollections.map((collection) => ({ label: collection.title, href: `/designs/${collection.slug}` })),
     ...styleCollections.slice(0, 5).map((collection) => ({ label: collection.title, href: `/designs/${collection.slug}` })),
     { label: "All designs", href: "/designs" },
   ],
   explore: [
+    { label: "Articles & artwork references", href: "/articles" },
     { label: "Mehndi preparation guide", href: "/mehndi-guide" },
     { label: "Frequently asked questions", href: "/faq" },
     { label: "About us", href: "/about" },

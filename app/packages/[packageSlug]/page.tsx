@@ -83,7 +83,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-          { "@type": "ListItem", position: 2, name: "Packages", item: absoluteUrl("/#pricing") },
+          { "@type": "ListItem", position: 2, name: "Packages", item: absoluteUrl("/pricing") },
           { "@type": "ListItem", position: 3, name: item.title, item: pageUrl },
         ],
       },
@@ -96,7 +96,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
       <div className="mx-auto max-w-7xl px-4 pb-20 pt-28 sm:px-6 sm:pt-32 lg:px-8">
         <JsonLd data={jsonLd} />
         <Link
-          href="/#pricing"
+          href="/pricing"
           className="mb-8 inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-card px-4 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -200,7 +200,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
               <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-secondary sm:text-xs">Explore further</p>
               <h2 className="font-serif text-2xl font-light text-foreground sm:text-3xl">Other mehndi packages</h2>
             </div>
-            <Link href="/#pricing" className="text-xs font-semibold text-primary underline-offset-4 hover:underline">All prices</Link>
+            <Link href="/pricing" className="text-xs font-semibold text-primary underline-offset-4 hover:underline">All prices</Link>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {otherPackages.map((other) => (

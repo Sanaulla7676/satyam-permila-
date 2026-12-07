@@ -102,7 +102,7 @@ export default function ContactPage() {
 
       <RelatedPageLinks links={[
         { label: "Browse bridal and wedding mehndi", href: "/occasions/bridal-wedding" },
-        { label: "View all four price packages", href: "/#pricing" },
+        { label: "View all four price packages", href: "/pricing" },
         { label: "Choose a mehndi design", href: "/designs" },
         { label: "Read preparation and aftercare advice", href: "/mehndi-guide" },
       ]} />
