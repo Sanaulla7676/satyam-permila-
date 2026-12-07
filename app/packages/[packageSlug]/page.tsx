@@ -7,7 +7,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { formatPackagePrice, getPricePackage, packageWhatsAppUrl, pricePackages } from "@/lib/pricing"
 import { designsInPackage } from "@/lib/catalog"
-import { DesignCard } from "@/components/design-card"
+import { DesignCollectionGrid } from "@/components/design-collection-grid"
 
 type PackagePageProps = {
   params: Promise<{ packageSlug: string }>
@@ -113,11 +113,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-            {packageDesigns.map((design) => (
-              <DesignCard key={design.id} design={design} />
-            ))}
-          </div>
+          <DesignCollectionGrid designs={packageDesigns} />
         </section>
 
         <section className="mt-14 rounded-[1.6rem] bg-primary px-5 py-8 text-center text-primary-foreground sm:mt-20 sm:px-10 sm:py-12">

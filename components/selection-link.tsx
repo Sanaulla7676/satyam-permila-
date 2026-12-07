@@ -8,8 +8,8 @@ import { CheckoutDialog } from "@/components/checkout-dialog"
 import { getCategoryOf, getDesignById, type Design } from "@/lib/catalog"
 import { useSelection } from "@/lib/selection"
 
-// Cart icon in the header: the add-to-cart photo flies into this button,
-// and clicking it slides the cart open without leaving the page.
+// The desktop header and the mobile floating dock open the same cart sheet.
+// Product photos fly to the visible cart target for the current viewport.
 export function SelectionLink() {
   const { ids, count, hydrated, remove } = useSelection()
   const [cartOpen, setCartOpen] = useState(false)
@@ -21,21 +21,42 @@ export function SelectionLink() {
     <>
       <button
         type="button"
-        data-cart-target
+        data-cart-target-desktop
         onClick={() => setCartOpen(true)}
         aria-label={`Your Mehendi Cart, ${hydrated ? count : 0} items`}
-        className="relative inline-flex min-h-11 min-w-11 items-center justify-center p-2 text-foreground transition-colors hover:text-primary"
+        className="relative hidden min-h-11 min-w-11 items-center justify-center p-2 text-foreground transition-colors hover:text-primary lg:inline-flex"
       >
-        <ShoppingBag className="w-5 h-5" />
+        <ShoppingBag className="h-5 w-5" />
         {hydrated && count > 0 && (
           <span
             key={count}
-            className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-primary text-primary-foreground text-[11px] font-medium flex items-center justify-center animate-in zoom-in-50 duration-300 motion-reduce:animate-none"
+            className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-medium text-primary-foreground animate-in zoom-in-50 duration-300 motion-reduce:animate-none"
           >
             {count}
           </span>
         )}
       </button>
+
+      {!cartOpen && !checkoutOpen && (
+        <button
+          type="button"
+          data-cart-target-mobile
+          onClick={() => setCartOpen(true)}
+          aria-label={`Open your mehendi cart, ${hydrated ? count : 0} items`}
+          className="fixed bottom-5 right-5 z-[60] inline-flex h-14 w-14 items-center justify-center rounded-full border border-primary/15 bg-primary text-primary-foreground shadow-[0_12px_36px_rgba(0,0,0,0.2)] transition-transform duration-200 hover:scale-105 active:scale-95 lg:hidden"
+        >
+          <ShoppingBag className="h-6 w-6" />
+          {hydrated && count > 0 && (
+            <span
+              key={count}
+              className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-background bg-foreground px-1 text-[10px] font-semibold text-background animate-in zoom-in-50 duration-300 motion-reduce:animate-none"
+            >
+              {count}
+            </span>
+          )}
+          <span className="sr-only">Your cart</span>
+        </button>
+      )}
 
       <Sheet open={cartOpen} onOpenChange={setCartOpen}>
         <SheetContent side="right" className="flex w-full flex-col gap-0 sm:max-w-md">
@@ -84,7 +105,7 @@ export function SelectionLink() {
               }}
               className="w-full rounded-full bg-primary py-6 text-base text-primary-foreground hover:bg-primary/90"
             >
-              Checkout
+              Continue to booking
             </Button>
           </div>
         </SheetContent>

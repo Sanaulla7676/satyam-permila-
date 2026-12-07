@@ -1,27 +1,26 @@
-// "Add to cart" animation: a copy of the design photo pops up, arcs across the
-// screen and shrinks into the cart icon (any element with data-cart-target).
-
+// A copy of the selected design flies into the visible cart icon.
 function bump(target: HTMLElement) {
   target.animate(
     [
       { transform: "scale(1) rotate(0deg)" },
-      { transform: "scale(1.35) rotate(-10deg)", offset: 0.35 },
-      { transform: "scale(0.92) rotate(6deg)", offset: 0.65 },
+      { transform: "scale(1.14) rotate(-6deg)", offset: 0.35 },
+      { transform: "scale(0.96) rotate(3deg)", offset: 0.7 },
       { transform: "scale(1) rotate(0deg)" },
     ],
-    { duration: 500, easing: "ease-out" },
+    { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)" },
   )
 }
 
-/** Resolves when the photo has landed in the cart (or immediately if it can't animate). */
+/** Resolves when the photo has landed in the cart (or immediately if it cannot animate). */
 export function flyToCart(source: Element | null): Promise<void> {
   return new Promise((resolve) => {
     if (typeof window === "undefined" || !(source instanceof HTMLImageElement)) return resolve()
 
-    const target = Array.from(document.querySelectorAll<HTMLElement>("[data-cart-target]")).find(
-      (el) => el.getClientRects().length > 0,
+    const isMobile = window.matchMedia("(max-width: 1023px)").matches
+    const target = document.querySelector<HTMLElement>(
+      isMobile ? "[data-cart-target-mobile]" : "[data-cart-target-desktop]",
     )
-    if (!target) return resolve()
+    if (!target || target.getClientRects().length === 0) return resolve()
 
     const done = () => {
       bump(target)
@@ -35,7 +34,7 @@ export function flyToCart(source: Element | null): Promise<void> {
 
     const dx = to.left + to.width / 2 - (from.left + from.width / 2)
     const dy = to.top + to.height / 2 - (from.top + from.height / 2)
-    const endScale = 26 / Math.max(from.width, from.height)
+    const endScale = 25 / Math.max(from.width, from.height)
 
     const ghost = document.createElement("img")
     ghost.src = source.currentSrc || source.src
@@ -49,7 +48,7 @@ export function flyToCart(source: Element | null): Promise<void> {
       height: `${from.height}px`,
       objectFit: "cover",
       borderRadius: "20px",
-      boxShadow: "0 18px 40px rgba(0,0,0,0.28)",
+      boxShadow: "0 18px 40px rgba(0,0,0,0.22)",
       zIndex: "9999",
       pointerEvents: "none",
       transformOrigin: "center center",
@@ -60,19 +59,26 @@ export function flyToCart(source: Element | null): Promise<void> {
     const anim = ghost.animate(
       [
         { transform: "translate(0px, 0px) scale(1)", opacity: 1, easing: "ease-out" },
-        // pop up
-        { transform: "translate(0px, -14px) scale(1.07)", opacity: 1, offset: 0.2, easing: "cubic-bezier(.55,0,.4,1)" },
-        // arc towards the cart
         {
-          transform: `translate(${dx * 0.55}px, ${dy * 0.35 - 80}px) scale(${Math.max(endScale * 6, 0.3)})`,
+          transform: `translate(${dx * 0.08}px, ${dy * 0.08}px) scale(1.05)`,
           opacity: 1,
-          offset: 0.6,
-          easing: "cubic-bezier(.5,0,.9,.6)",
+          offset: 0.18,
+          easing: "cubic-bezier(.2,.8,.2,1)",
         },
-        // land in the cart
-        { transform: `translate(${dx}px, ${dy}px) scale(${endScale})`, opacity: 0.35 },
+        {
+          // A clean diagonal arc: on phones this travels down and right into
+          // the floating cart; on desktop it follows the header cart position.
+          transform: `translate(${dx * 0.58}px, ${dy * 0.48}px) scale(${Math.max(endScale * 3, 0.32)})`,
+          opacity: 1,
+          offset: 0.62,
+          easing: "cubic-bezier(.35,0,.7,1)",
+        },
+        {
+          transform: `translate(${dx}px, ${dy}px) scale(${endScale})`,
+          opacity: 0.18,
+        },
       ],
-      { duration: 900, fill: "forwards" },
+      { duration: 760, fill: "forwards" },
     )
 
     const cleanup = () => {

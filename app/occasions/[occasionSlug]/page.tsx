@@ -3,8 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 import { PageShell } from "@/components/page-shell"
-import { DesignCard } from "@/components/design-card"
-import { Reveal } from "@/components/reveal"
+import { DesignCollectionGrid } from "@/components/design-collection-grid"
 import { occasions, getOccasion } from "@/lib/occasion-data"
 import { SITE_NAME } from "@/lib/site"
 
@@ -62,13 +61,7 @@ export default async function OccasionPage({ params }: Props) {
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-        {occasion.designs.map((design, index) => (
-          <Reveal key={design.id} delay={(index % 8) * 0.035}>
-            <DesignCard design={design} />
-          </Reveal>
-        ))}
-      </div>
+      <DesignCollectionGrid designs={occasion.designs} />
 
       <div className="mt-12 rounded-[1.5rem] border border-border/70 bg-card px-5 py-8 text-center sm:px-8">
         <p className="text-sm text-muted-foreground">

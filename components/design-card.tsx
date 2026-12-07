@@ -27,7 +27,7 @@ export function DesignCard({ design }: { design: Design }) {
         </Link>
         <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">{design.coverage}</p>
         <div className="mt-auto pt-3">
-          <AddToSelectionButton designId={design.id} className="h-10 w-full rounded-full text-xs font-semibold sm:text-sm" />
+          <AddToSelectionButton designId={design.id} className="h-10 w-full rounded-full text-[12px] font-medium tracking-[-0.01em] sm:text-sm" />
         </div>
       </div>
     </article>

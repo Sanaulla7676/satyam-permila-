@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { Check, Plus } from "lucide-react"
+import { Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useSelection } from "@/lib/selection"
@@ -37,15 +37,15 @@ export function AddToSelectionButton({ designId, className }: { designId: string
       disabled={flying}
       onClick={handleClick}
       className={cn(
-        "rounded-full px-5 transition-colors disabled:opacity-100",
+        "rounded-full px-4 font-sans text-[13px] font-medium tracking-[-0.015em] transition-colors disabled:opacity-100",
         selected
           ? "bg-secondary text-secondary-foreground hover:bg-secondary/90"
           : "bg-primary text-primary-foreground hover:bg-primary/90",
         className,
       )}
     >
-      {selected ? <Check className="mr-1.5 h-4 w-4" /> : <Plus className="mr-1.5 h-4 w-4" />}
-      {selected ? "Added to Cart" : flying ? "Adding…" : "Add to Cart"}
+      {selected && <Check className="mr-1.5 h-4 w-4" />}
+      {selected ? "Added to Cart" : flying ? "Adding to Cart…" : "Add to Cart"}
     </Button>
   )
 }
