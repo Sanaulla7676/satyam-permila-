@@ -2,31 +2,43 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { motion } from "framer-motion"
+import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SelectionLink } from "@/components/selection-link"
 import { Magnetic } from "@/components/reactbits-effects"
 
 const navigation = [
-  { label: "Pricing", href: "/#pricing", target: "pricing" },
-  { label: "Occasions", href: "/#occasions", target: "occasions" },
-  { label: "Designs", href: "/#produits", target: "produits" },
-  { label: "Classes", href: "/#classes", target: "classes" },
-  { label: "Reviews", href: "/#temoignages", target: "temoignages" },
-  { label: "About", href: "/#mission", target: "mission" },
+  { label: "Pricing", href: "/pricing", sectionId: "pricing" },
+  { label: "Occasions", href: "/occasions", sectionId: "occasions" },
+  { label: "Designs", href: "/designs" },
+  { label: "Articles", href: "/articles" },
+  { label: "Mehndi Guide", href: "/mehndi-guide" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
 ]
 
 const whatsappUrl =
   "https://wa.me/919986889733?text=Hello%20Satyam%20Mehndi%20Arts%2C%20I%20would%20like%20to%20enquire%20about%20mehendi."
 
 export function Header() {
+  const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
-  const [activeHref, setActiveHref] = useState("/#pricing")
+  const [activeHref, setActiveHref] = useState("")
 
   useEffect(() => {
+    setIsOpen(false)
+    setActiveHref(pathname === "/" ? "" : pathname)
+  }, [pathname])
+
+  useEffect(() => {
+    if (pathname !== "/") return
+
     const sections = navigation
-      .map((item) => document.getElementById(item.target))
+      .filter((item) => item.sectionId)
+      .flatMap((item) => item.sectionId ? [document.getElementById(item.sectionId)] : [])
       .filter((section): section is HTMLElement => section !== null)
 
     if (!sections.length) return
@@ -36,32 +48,39 @@ export function Header() {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible) setActiveHref(`/#${visible.target.id}`)
+        if (visible) setActiveHref(visible.target.id === "pricing" ? "/pricing" : "/occasions")
       },
       { rootMargin: "-28% 0px -58% 0px", threshold: [0, 0.15, 0.35, 0.6] },
     )
 
     sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
-  }, [])
+  }, [pathname])
 
   return (
     <header className="fixed left-0 right-0 top-0 z-50 p-2 sm:p-6">
       <nav className="mx-auto max-w-7xl rounded-3xl border border-border/50 bg-background/80 shadow-lg backdrop-blur-md">
         <div className="flex h-16 items-center justify-between px-3 sm:h-20 sm:px-6 lg:px-8">
-          <Link href="/" className="shrink-0">
-            <span className="whitespace-nowrap font-serif text-xl font-normal text-foreground sm:text-2xl">
-              Satyam Mehndi Arts
-            </span>
+          <Link href="/" aria-label="Satyam Mehndi Arts home" className="flex shrink-0 items-center">
+            <Image
+              src="/images/satyam-mehndi-logo.webp"
+              alt="Satyam Mehndi Arts"
+              width={450}
+              height={195}
+              priority
+              sizes="(max-width: 640px) 116px, 132px"
+              className="h-12 w-auto rounded-md object-contain sm:h-14"
+            />
           </Link>
 
-          <div className="hidden items-center gap-1 rounded-full bg-background/35 p-1 lg:flex" aria-label="Main navigation">
+          <div className="hidden items-center gap-0.5 rounded-full bg-background/35 p-1 xl:flex" aria-label="Main navigation">
             {navigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setActiveHref(item.href)}
-                className="relative rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                aria-current={activeHref === item.href ? "page" : undefined}
+                className="relative rounded-full px-2.5 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground 2xl:px-3 2xl:text-sm"
               >
                 {activeHref === item.href && (
                   <motion.span
@@ -76,9 +95,7 @@ export function Header() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            <div className="flex items-center">
-              <SelectionLink />
-            </div>
+            <div className="flex items-center"><SelectionLink /></div>
             <div className="hidden md:block">
               <Magnetic>
                 <Button asChild className="rounded-full bg-primary px-6 text-primary-foreground hover:bg-primary/90">
@@ -87,7 +104,7 @@ export function Header() {
               </Magnetic>
             </div>
             <button
-              className="min-h-11 min-w-11 rounded-full p-2 transition-colors hover:bg-muted lg:hidden"
+              className="min-h-11 min-w-11 rounded-full p-2 transition-colors hover:bg-muted xl:hidden"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle menu"
               aria-expanded={isOpen}
@@ -99,13 +116,14 @@ export function Header() {
         </div>
 
         {isOpen && (
-          <div id="mobile-navigation" className="border-t border-border/50 px-6 py-6 lg:hidden">
+          <div id="mobile-navigation" className="max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain border-t border-border/50 px-4 py-4 sm:px-6 sm:py-6 xl:hidden">
             <div className="flex flex-col gap-2">
               {navigation.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-full px-4 py-3 text-lg transition-colors hover:bg-muted hover:text-foreground ${activeHref === item.href ? "bg-muted text-foreground" : "text-muted-foreground"}`}
+                  aria-current={activeHref === item.href ? "page" : undefined}
+                  className={`min-h-11 rounded-full px-4 py-3 text-base transition-colors hover:bg-muted hover:text-foreground ${activeHref === item.href ? "bg-muted text-foreground" : "text-muted-foreground"}`}
                   onClick={() => {
                     setActiveHref(item.href)
                     setIsOpen(false)
