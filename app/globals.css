@@ -523,12 +523,17 @@ html {
   }
 
   .design-masonry {
-    columns: 2;
-    column-gap: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    columns: unset;
+    gap: 0.75rem;
   }
 
   .design-masonry-item {
-    margin-bottom: 0.75rem;
+    display: block;
+    width: 100%;
+    margin: 0;
+    break-inside: auto;
   }
 
   .design-tilt-card {
@@ -561,18 +566,22 @@ html {
 
 @media (max-width: 390px) {
   .design-masonry {
-    columns: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
   }
 
   .hero-section > div:last-child {
     padding-top: 6rem;
   }
 
-  #science .grid.grid-cols-2.lg\:grid-cols-4 > div > div:nth-child(2) {
+  .hero-section h1 {
+    font-size: clamp(2.35rem, 9.5vw, 3.1rem);
+  }
+
+  #science .grid.grid-cols-2.lg\\:grid-cols-4 > div > div:nth-child(2) {
     font-size: 2rem;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .mehendi-carousel-bleed *,
   .mehendi-carousel-bleed *::before,
