@@ -578,7 +578,7 @@ html {
     font-size: clamp(2.35rem, 9.5vw, 3.1rem);
   }
 
-  #science .grid.grid-cols-2.lg\\:grid-cols-4 > div > div:nth-child(2) {
+  #science .grid.grid-cols-2.lg\:grid-cols-4 > div > div:nth-child(2) {
     font-size: 2rem;
   }
 }
