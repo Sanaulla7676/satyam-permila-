@@ -37,7 +37,8 @@ export function SelectionLink() {
         )}
       </button>
 
-      <button
+      {!cartOpen && !checkoutOpen && (
+        <button
         type="button"
         data-cart-target-mobile
         onClick={() => setCartOpen(true)}
@@ -54,7 +55,8 @@ export function SelectionLink() {
           </span>
         )}
         <span className="sr-only">Your cart</span>
-      </button>
+        </button>
+      )}
 
       <Sheet open={cartOpen} onOpenChange={setCartOpen}>
         <SheetContent side="right" className="flex w-full flex-col gap-0 sm:max-w-md">
