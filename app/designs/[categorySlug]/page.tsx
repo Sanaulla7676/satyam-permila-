@@ -6,7 +6,7 @@ import { PageShell } from "@/components/page-shell"
 import { DesignCollectionGrid } from "@/components/design-collection-grid"
 import { CollectionNav } from "@/components/collection-nav"
 import { CollectionTile } from "@/components/collection-tile"
-import { FaqList, faqJsonLd } from "@/components/faq-list"
+import { FaqList } from "@/components/faq-list"
 import { JsonLd } from "@/components/json-ld"
 import { Reveal } from "@/components/reveal"
 import { Button } from "@/components/ui/button"
@@ -92,7 +92,6 @@ export default async function CategoryPage({ params }: Props) {
           { "@type": "ListItem", position: 3, name: collection.title, item: pageUrl },
         ],
       },
-      faqJsonLd(collection.faqs),
     ],
   }
 
