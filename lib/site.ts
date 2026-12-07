@@ -1,6 +1,6 @@
-// Set NEXT_PUBLIC_SITE_URL in your hosting environment (e.g. https://yourdomain.com).
-// It is used for canonical URLs, the sitemap, robots.txt and social previews.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "")
+// Set NEXT_PUBLIC_SITE_URL in hosting to the production origin when a custom domain is connected.
+// The public Vercel project URL is the safe canonical fallback for builds without that variable.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://satyam-permila.vercel.app").replace(/\/$/, "")
 
 export const SITE_NAME = "Satyam Mehndi Arts"
 export const SITE_ALT_NAME = "Parmila Mehandi Art"
