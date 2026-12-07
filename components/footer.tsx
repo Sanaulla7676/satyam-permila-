@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { MessageCircle, MapPin, Phone } from "lucide-react"
 import { areaCollections, styleCollections } from "@/lib/collections"
 import { occasions } from "@/lib/occasion-data"
@@ -34,9 +35,15 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mb-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-7 lg:gap-7">
           <div className="lg:col-span-2">
-            <Link href="/" className="mb-6 flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background"><span className="font-serif text-sm font-medium text-foreground">S</span></div>
-              <span className="font-serif text-xl font-medium text-background">Satyam Mehndi Arts</span>
+            <Link href="/" aria-label="Satyam Mehndi Arts home" className="mb-6 inline-flex items-center">
+              <Image
+                src="/images/satyam-mehndi-logo.webp"
+                alt="Satyam Mehndi Arts"
+                width={450}
+                height={195}
+                sizes="180px"
+                className="h-16 w-auto rounded-md object-contain sm:h-[4.5rem]"
+              />
             </Link>
             <p className="mb-6 max-w-sm leading-relaxed text-background/70">
               Mehndi designs for brides, festivals and family celebrations in Bengaluru. Browse the collections and enquire directly with the artist.

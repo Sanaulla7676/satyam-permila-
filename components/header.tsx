@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -50,10 +51,16 @@ export function Header() {
     <header className="fixed left-0 right-0 top-0 z-50 p-2 sm:p-6">
       <nav className="mx-auto max-w-7xl rounded-3xl border border-border/50 bg-background/80 shadow-lg backdrop-blur-md">
         <div className="flex h-16 items-center justify-between px-3 sm:h-20 sm:px-6 lg:px-8">
-          <Link href="/" className="shrink-0">
-            <span className="whitespace-nowrap font-serif text-xl font-normal text-foreground sm:text-2xl">
-              Satyam Mehndi Arts
-            </span>
+          <Link href="/" aria-label="Satyam Mehndi Arts home" className="flex shrink-0 items-center">
+            <Image
+              src="/images/satyam-mehndi-logo.webp"
+              alt="Satyam Mehndi Arts"
+              width={450}
+              height={195}
+              priority
+              sizes="(max-width: 640px) 116px, 132px"
+              className="h-12 w-auto rounded-md object-contain sm:h-14"
+            />
           </Link>
 
           <div className="hidden items-center gap-1 rounded-full bg-background/35 p-1 lg:flex" aria-label="Main navigation">
