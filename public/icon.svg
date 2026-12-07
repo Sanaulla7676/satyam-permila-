@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Satyam Mehndi Arts</title>
-  <rect width="64" height="64" rx="12" fill="#520817"/>
-  <rect x="2" y="2" width="60" height="60" rx="10" fill="none" stroke="#c99d69" stroke-width="1.2"/>
-  <path d="M32 5c-2.8 4.4-6.5 7.2-6.5 10.2 0 2.8 2.7 4.3 6.5 6.2 3.8-1.9 6.5-3.4 6.5-6.2C38.5 12.2 34.8 9.4 32 5Z" fill="#e9cfaa"/>
-  <path d="M22.8 13.7c2.4 0 5.4 1.7 9.2 5.1 3.8-3.4 6.8-5.1 9.2-5.1-1.2 4.8-4.4 8.2-9.2 10.1-4.8-1.9-8-5.3-9.2-10.1Z" fill="none" stroke="#e9cfaa" stroke-width="1.5" stroke-linejoin="round"/>
-  <text x="32" y="54" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="47" font-weight="600" fill="#f8ead8">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Satyam Mehndi Arts</title>
+  <rect width="64" height="64" rx="13" fill="#520817"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="10.5" fill="none" stroke="#C99D69" stroke-width="1.5"/>
+  <path d="M32 6.5c-3.3 3.6-6.5 6.3-6.5 9.4 0 3.2 2.9 4.9 6.5 6.6 3.6-1.7 6.5-3.4 6.5-6.6 0-3.1-3.2-5.8-6.5-9.4Z" fill="#E9CFAA"/>
+  <path d="M22.5 15.1c3.4-.3 6.3 1.7 9.5 4.6 3.2-2.9 6.1-4.9 9.5-4.6-1.5 4.7-4.6 7.8-9.5 9.4-4.9-1.6-8-4.7-9.5-9.4Z" fill="none" stroke="#E9CFAA" stroke-width="1.35" stroke-linejoin="round"/>
+  <text x="32" y="55" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="600" fill="#F8EAD8">S</text>
 </svg>
